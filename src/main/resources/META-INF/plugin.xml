@@ -1,0 +1,43 @@
+<idea-plugin>
+    <id>moe.fidorial.mcaviewer</id>
+    <name>MCA &amp; NBT Viewer</name>
+    <vendor>Euphyllia</vendor>
+
+    <description><![CDATA[
+    <p>Open Minecraft world files directly in the IDE, like any other file, instead of switching to NBT Explorer.</p>
+    <ul>
+      <li><b>Region files</b> (<code>.mca</code> Anvil, <code>.mcr</code> McRegion) from <code>region/</code>, <code>entities/</code> and <code>poi/</code>:
+          every saved chunk is listed with its world coordinates and only decompressed when you expand it.</li>
+      <li>All chunk compressions: GZip, Zlib, uncompressed, <b>LZ4</b> (1.20.5+) and oversized chunks stored in external <code>c.X.Z.mcc</code> files.</li>
+      <li><b>NBT files</b>: <code>level.dat</code>, <code>playerdata/*.dat</code>, structure <code>.nbt</code>, <code>.schem</code>, <code>.schematic</code>, <code>.litematic</code>...
+          (GZip, Zlib or uncompressed, detected automatically).</li>
+      <li>Tree view in the style of NBT Explorer, with a details pane showing the selected tag as SNBT, arrays as tables and UUIDs decoded.</li>
+      <li><b>Editing</b>: change values, rename, add, delete or reorder tags, edit any tag as SNBT, paste SNBT,
+          delete whole chunks; undo / redo, then <b>Ctrl+S</b> to save.</li>
+      <li>Safe saving: refuses to write while the world is open in Minecraft (<code>session.lock</code>), writes atomically,
+          keeps a <code>.bak</code> of the original, rewrites only the edited chunks and keeps their compression.</li>
+      <li>Copy as SNBT (ready for <code>/data merge</code>), copy value, name or NBT path (ready for <code>/data get</code>).</li>
+      <li>Type to search the tree; the view reloads automatically when Minecraft saves the file.</li>
+    </ul>
+    <p>Works next to the Minecraft Development plugin.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.McaViewerBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Minecraft Region"
+                  implementationClass="moe.fidorial.mcaviewer.ide.RegionFileType"
+                  fieldName="INSTANCE"
+                  extensions="mca;mcr"/>
+        <!-- .nbt / .dat are recognised by content (NbtFileTypeDetector) to avoid conflicts with other plugins -->
+        <fileType name="Minecraft NBT"
+                  implementationClass="moe.fidorial.mcaviewer.ide.NbtFileType"
+                  fieldName="INSTANCE"
+                  extensions="mcc;schem;schematic;litematic"/>
+        <fileTypeDetector implementation="moe.fidorial.mcaviewer.ide.NbtFileTypeDetector"/>
+        <fileEditorProvider implementation="moe.fidorial.mcaviewer.ide.NbtFileEditorProvider"/>
+        <notificationGroup id="MCA Viewer" displayType="STICKY_BALLOON" key="notification.group.name"/>
+    </extensions>
+</idea-plugin>
