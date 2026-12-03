@@ -44,3 +44,9 @@ bin/
 
 .intellijPlatform
 .idea
+
+### Plugin signing (never commit keys or certificates) ###
+*.pem
+*.key
+*.crt
+certificate/

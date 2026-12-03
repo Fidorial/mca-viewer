@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+    <!-- Region file: a 2x2 grid of chunks -->
+    <rect x="3" y="3" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#6C707E" stroke-width="2"/>
+    <!-- Chunk, top left: grass over dirt -->
+    <rect x="4" y="4" width="15" height="5" rx="1" fill="#5FB865"/>
+    <rect x="4" y="9" width="15" height="10" fill="#B58A5A"/>
+    <path d="M4.5 13.5h14M4.5 16.5h14M9 9v10M14 9v10" stroke="#8C6440" stroke-width="1"/>
+    <!-- Chunk, bottom right: dirt -->
+    <rect x="21" y="21" width="15" height="15" rx="1" fill="#B58A5A"/>
+    <path d="M21.5 26h14M21.5 31h14M26 21v15M31 21v15" stroke="#8C6440" stroke-width="1"/>
+    <!-- NBT tags, top right and bottom left -->
+    <rect x="22.5" y="6.5" width="11" height="3" rx="1.5" fill="#3574F0"/>
+    <rect x="24.5" y="11" width="9" height="3" rx="1.5" fill="#5FB865"/>
+    <rect x="24.5" y="15.5" width="9" height="3" rx="1.5" fill="#D9661A"/>
+    <rect x="5.5" y="23.5" width="11" height="3" rx="1.5" fill="#3574F0"/>
+    <rect x="7.5" y="28" width="9" height="3" rx="1.5" fill="#D9661A"/>
+    <!-- Grid lines -->
+    <path d="M20 4v32M4 20h32" stroke="#6C707E" stroke-width="2"/>
+</svg>

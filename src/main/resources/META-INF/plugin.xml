@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>moe.fidorial.mcaviewer</id>
     <name>MCA &amp; NBT Viewer</name>
-    <vendor>Euphyllia</vendor>
+    <vendor email="bierque.euphyllia@gmail.com" url="https://github.com/Fidorial">Euphyllia</vendor>
 
     <description><![CDATA[
     <p>Open Minecraft world files directly in the IDE, like any other file, instead of switching to NBT Explorer.</p>
@@ -21,6 +21,17 @@
     </ul>
     <p>Works next to the Minecraft Development plugin.</p>
     ]]></description>
+
+    <change-notes><![CDATA[
+    <p>First public release.</p>
+    <ul>
+      <li>View Minecraft region files (<code>.mca</code>, <code>.mcr</code>, external <code>.mcc</code> chunks) and NBT files
+          (<code>level.dat</code>, player data, structures, schematics) as a tree.</li>
+      <li>Read every chunk compression: GZip, Zlib, uncompressed and LZ4.</li>
+      <li>Edit tags and chunks with undo / redo, and save safely (world lock check, atomic write, <code>.bak</code> backup).</li>
+      <li>Copy tags as SNBT and NBT paths for use in commands.</li>
+    </ul>
+    ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
 

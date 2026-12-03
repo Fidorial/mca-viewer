@@ -21,6 +21,8 @@ dependencies {
         } else {
             create(providers.gradleProperty("platformType"), providers.gradleProperty("platformVersion"))
         }
+        // Needed by the verifyPlugin task
+        pluginVerifier()
     }
 
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
@@ -46,6 +48,22 @@ intellijPlatform {
     // No settings page to index, and no form/@NotNull instrumentation needed
     buildSearchableOptions = false
     instrumentCode = false
+
+    pluginVerification {
+        ides {
+            recommended()
+        }
+    }
+
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+
+    publishing {
+        token = providers.environmentVariable("intellijPlatformPublishingToken")
+    }
 }
 
 tasks.test {
